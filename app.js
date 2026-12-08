@@ -134,7 +134,6 @@
     const pending = S.snapshots.length === 0;
     document.body.classList.toggle('pending-selection', pending);
     $('scanPending').hidden = !pending;
-    $('status').querySelector('span').textContent = pending ? 'SCANNING' : 'LIVE';
     $('collLink').href = S.collectionUrl;
     $('stats').innerHTML = [
       ['', '#', S.stats.total, t('stat.total')], ['c', '▶', S.stats.ok, t('stat.ok')], ['y', '!', risk.length, t('stat.risk')], ['cy', '↗', chase.length, t('stat.chase')], ['m', '✕', dead.length, t('stat.dead')], ['g', '+', gained, t('stat.gain')],
@@ -150,6 +149,14 @@
     $('arcadeNext').innerHTML = `<div>LEVEL ${stageNo(nextL)} · ${nextL}+ HIDDEN</div><div class="bar"><i style="width:${Math.min(100, Math.round(have / S.nextNeed * 100))}%"></i></div><div>${have} / ${S.nextNeed} SKINS</div>`;
     const ev = S.events.slice(0, 12).map((e) => e.type === 'gain' ? `+${e.to - e.from} ${e.title.toUpperCase()} [${e.to}]` : e.type === 'loss' ? `-${e.from - e.to} ${e.title.toUpperCase()}` : e.type === 'stage' ? `LEVEL ${stageNo(e.level)} UNLOCKED (${e.passed} PASSED)` : `GAME OVER: ${e.title.toUpperCase()}`);
     $('ticker').textContent = (ev.length ? ev : [`HIGH SCORE: ${top.map((x, i) => `${i + 1}. ${x.title.toUpperCase()} [${x.hidden}]`).join('  ///  ')}`]).join('   ///   ');
+    if (pending) {
+      $('status').innerHTML = '<i class="led on"></i><span>SCANNING</span>';
+      $('screenSub').textContent = S.stats.total + ' ENTRIES · FIRST SCAN';
+      $('ticker').textContent = 'FIRST SCAN IN PROGRESS · STEAM WORKSHOP';
+      $('arcadeList').innerHTML = '<li>FIRST SCAN IN PROGRESS</li>';
+      $('arcadeStats').innerHTML = '<div><span>ENTRIES</span><b>' + S.stats.total + '</b></div>';
+      $('arcadeNext').textContent = 'WAITING FOR FIRST SNAPSHOT';
+    }
     countUp();
   }
   function countUp() {
