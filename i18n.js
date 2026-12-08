@@ -419,3 +419,6 @@ Object.assign(window.I18N.en, { 'a.stat.fp': 'Facepunch skins (separate)' });
 
 Object.assign(window.I18N.ua, { 'm.lead': 'Куди рухаються ціни на скіни Rust: хто росте і падає, що найбільше купують і як виглядає ринок загалом. Скіни майстерні й Facepunch окремо.' });
 Object.assign(window.I18N.en, { 'm.lead': 'Where Rust skin prices are heading: what rises and falls, what sells the most and how the market looks overall. Workshop and Facepunch skins separately.' });
+
+Object.assign(window.I18N.ua, {'selection.pending':'Перший скан триває: 284 учасники завантажені. Показники прихованих колекцій та рейтинг з’являться після завершення проходу.', 'hero.lead':'Відстеження скінів Holiday 2026 Skin Contest за змінами прихованих колекцій Steam. Це сигнал активності, а не підтвердження прийняття скіна в гру.', 'players.sub':'// учасники відбору'});
+Object.assign(window.I18N.en, {'selection.pending':'First scan in progress: 284 entries loaded. Hidden collection counts and rankings will appear after the scan completes.', 'hero.lead':'Tracking Holiday 2026 Skin Contest entries through changes in hidden Steam collections. This is an activity signal, not confirmation that a skin has been accepted into the game.', 'players.sub':'// selection entries'});

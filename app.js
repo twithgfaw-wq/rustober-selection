@@ -125,12 +125,16 @@
   // ============ watchlist і прогнози (локально) ============
   const watch = new Set(store.get('rstbr-watch', []));
   const saveWatch = () => store.set('rstbr-watch', [...watch]);
-  const pred = Object.assign({ level: null, picks: [] }, store.get('rstbr-pred', {}));
-  const savePred = () => store.set('rstbr-pred', pred);
+  const pred = Object.assign({ level: null, picks: [] }, store.get('rstbr-pred-' + S.collectionId, {}));
+  const savePred = () => store.set('rstbr-pred-' + S.collectionId, pred);
   if (pred.level == null) pred.level = nextLevel();
 
   // ============ шапка, екран, тікер, відлік ============
   function paintHeader() {
+    const pending = S.snapshots.length === 0;
+    document.body.classList.toggle('pending-selection', pending);
+    $('scanPending').hidden = !pending;
+    $('status').querySelector('span').textContent = pending ? 'SCANNING' : 'LIVE';
     $('collLink').href = S.collectionUrl;
     $('stats').innerHTML = [
       ['', '#', S.stats.total, t('stat.total')], ['c', '▶', S.stats.ok, t('stat.ok')], ['y', '!', risk.length, t('stat.risk')], ['cy', '↗', chase.length, t('stat.chase')], ['m', '✕', dead.length, t('stat.dead')], ['g', '+', gained, t('stat.gain')],
