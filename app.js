@@ -14,8 +14,11 @@
   const LQIP = window.LQIP || {};
 
   // ============ піксельний гарбуз (box-shadow по сітці) ============
-  const PUMPKIN = ['......GG......', '.....GG.......', '...OOOOOOOO...', '..OOOOOOOOOO..', '.OOOOOOOOOOOO.', '.OOKKOOOOKKOO.', 'OOKKKOOOOKKKOO', 'OOOOOOKKOOOOOO', 'OOKOOOOOOOOKOO', 'OOKKOOKKOOKKOO', '.OOKKKKKKKKOO.', '.OOOOKKKKOOOO.', '..OOOOOOOOOO..', '....OOOOOO....'];
-  const PCOL = { G: '#5fd36b', O: '#ff8a3c', K: '#1b1b1f' };
+  const WINTER = document.documentElement.dataset.season === 'winter';
+  const PUMPKIN = WINTER
+    ? ['......YY......', '.....YYYY.....', '......GG......', '.....GGGG.....', '....GGRGGG....', '.....GGGG.....', '....GGGGBG....', '...GGYGGGGG...', '....GGGGGG....', '...GGGGRGGG...', '..GGBGGGGGYG..', '.GGGGGGGGGGGG.', '......TT......', '.....TTTT.....']
+    : ['......GG......', '.....GG.......', '...OOOOOOOO...', '..OOOOOOOOOO..', '.OOOOOOOOOOOO.', '.OOKKOOOOKKOO.', 'OOKKKOOOOKKKOO', 'OOOOOOKKOOOOOO', 'OOKOOOOOOOOKOO', 'OOKKOOKKOOKKOO', '.OOKKKKKKKKOO.', '.OOOOKKKKOOOO.', '..OOOOOOOOOO..', '....OOOOOO....'];
+  const PCOL = WINTER ? { G: '#3fbf74', Y: '#ffd04a', R: '#ff4b3e', B: '#4ea6ff', T: '#8a5a2b' } : { G: '#5fd36b', O: '#ff8a3c', K: '#1b1b1f' };
   function pumpkin(el, s) {
     if (!el) return;
     const sh = [];
@@ -107,7 +110,7 @@
   }
 
   // ============ дані ============
-  let alive, dead, chase, risk, dyingNow, gained, byId;
+  let alive, dead, chase, risk, dyingNow, gained, byId, rankOf;
   function derive() {
     alive = S.items.filter((x) => x.alive);
     dead = S.items.filter((x) => !x.alive && !x.chase);
@@ -116,6 +119,7 @@
     dyingNow = dead.filter((x) => x.eliminatedNow && Date.now() - Date.parse(x.eliminatedTime) < 6 * 3600 * 1000).slice(0, 12);
     gained = S.items.filter((x) => x.delta > 0).length;
     byId = Object.fromEntries(S.items.map((x) => [x.id, x]));
+    rankOf = new Map(S.items.map((x, i) => [x.id, i + 1]));
   }
   derive();
   const nextLevel = () => (S.currentLevel == null ? S.baseHidden : S.currentLevel + 1);
@@ -312,18 +316,18 @@
   const compareSel = new Set();
 
   function card(x, i, opts = {}) {
-    const deadC = !x.alive && !x.chase, riskC = x.status === 'risk'; const rank = i + 1; const tr = tierOf(x);
+    const deadC = !x.alive && !x.chase, riskC = x.status === 'risk'; const rank = rankOf.get(x.id) ?? i + 1; const tr = tierOf(x); const noData = x.total == null;
     const cls = ['card', deadC ? 'dead' : 't' + tier(x), x.chase ? 'chase chase-' + x.chase : '', 'tier-' + tr, rank <= 3 && x.status === 'ok' ? 'holo' : '', rank === 1 && x.status === 'ok' ? 'gold' : '', riskC ? 'risk' : '', opts.dying ? 'dying' : '', x.manual ? 'manual' : '', compareSel.has(x.id) ? 'selected' : '', watch.has(x.id) ? 'watched' : ''].filter(Boolean).join(' ');
     const totalStages = S.stages.length + 1;
     let pips = ''; for (let k = 0; k < totalStages; k++) pips += `<i class="pip ${k < x.stagesPassed ? 'on' : ''}"></i>`;
     const maxSeries = Math.max(1, ...x.series.map((v) => v ?? 0), S.currentLevel ?? 1);
     const spark = x.series.length > 1 ? `<div class="spark">${x.series.map((v, k) => `<i class="${k === x.series.length - 1 ? 'last' : ''}" style="height:${Math.max(12, Math.round(((v ?? 0) / maxSeries) * 100))}%"></i>`).join('')}</div>` : '';
     const delta = x.delta ? `<div class="delta ${x.delta < 0 ? 'neg' : ''}">${x.delta > 0 ? '+' : ''}${x.delta}</div>` : '';
-    const stamp = x.chase ? `<div class="chase-badge ${x.chase}" title="${esc(t('c.' + x.chase + 'Tip'))}">${t('c.' + x.chase)}</div>` : deadC ? `<div class="stamp">GAME OVER · LVL ${stageNo(x.eliminatedLevel ?? S.currentLevel)}</div>` : riskC ? `<div class="stamp warn">LOW SIGNAL · LVL ${stageNo(x.riskLevel)}</div>` : '';
+    const stamp = x.chase ? `<div class="chase-badge ${x.chase}" title="${esc(t('c.' + x.chase + 'Tip'))}">${t('c.' + x.chase)}</div>` : deadC ? `<div class="stamp">GAME OVER · LVL ${stageNo(x.eliminatedLevel ?? S.currentLevel)}</div>` : riskC ? `<div class="stamp warn">LOW SIGNAL · LVL ${stageNo(x.riskLevel)}</div>` : noData ? '<div class="stamp warn nodata">NO DATA</div>' : '';
     const lq = LQIP[x.id] ? `style="background-image:url(${LQIP[x.id]})"` : '';
     const canPred = x.status === 'ok' && (x.hidden ?? 0) < nextLevel() && pred.level === nextLevel();
     const picked = pred.picks.includes(x.id);
-    return `<div class="${cls}" style="--i:${Math.min(i, 40)}" data-id="${x.id}" data-open="${x.id}" role="button" tabindex="0" title="${esc(x.title)}">
+    return `<div class="${cls}" style="--i:${Math.min(opts.k ?? i, 40)}" data-id="${x.id}" data-open="${x.id}" role="button" tabindex="0" title="${esc(x.title)}">
       <div class="img lq" ${lq}><img loading="lazy" src="${thumb(x.preview)}" alt="" onload="this.classList.add('ld')">
         <div class="rank">#${rank}</div>${delta}${stamp}
         <div class="tier ${tr}">${t('tier.' + tr)}</div>
@@ -359,7 +363,7 @@
   function appendPage(gridId, sentinelId) {
     const p = pager[gridId]; if (!p) return; const grid = $(gridId), sent = $(sentinelId);
     const chunk = p.list.slice(p.shown, p.shown + PAGE);
-    grid.insertAdjacentHTML('beforeend', chunk.map((x, k) => card(x, p.shown + k)).join(''));
+    grid.insertAdjacentHTML('beforeend', chunk.map((x, k) => card(x, p.shown + k, { k: p.shown ? k % 8 : k })).join(''));
     p.shown += chunk.length;
     sent.hidden = p.shown >= p.list.length;
   }
@@ -435,7 +439,7 @@
       <div class="m-grid">
         <div class="m-img tier-${tr} ${rank <= 3 && x.status === 'ok' ? 'holo' : ''}"><img src="${thumb(x.preview, 512)}" alt="" id="mImg"><div class="rank">#${rank}</div><div class="tier ${tr}">${t('tier.' + tr)}</div>${x.status === 'dead' && !x.chase ? '<div class="stamp">GAME OVER</div>' : x.status === 'risk' ? '<div class="stamp warn">LOW SIGNAL</div>' : ''}</div>
         <div class="m-info">
-          <div class="m-status ${x.chase ? 'chase ' + x.chase : x.status}">${x.chase ? t('c.' + x.chase) : x.status === 'ok' ? t('m.player') : x.status === 'risk' ? t('m.risk') : t('m.dead')}</div>
+          <div class="m-status ${x.chase ? 'chase ' + x.chase : x.total == null ? 'risk' : x.status}">${x.chase ? t('c.' + x.chase) : x.total == null ? t('m.nodata') : x.status === 'ok' ? t('m.player') : x.status === 'risk' ? t('m.risk') : t('m.dead')}</div>
           ${x.chase ? `<div class="m-caught">${t('m.chase.' + x.chase, { h: x.hidden, l: S.currentLevel })}</div>` : ''}
           <h3>${esc(x.title)}</h3>
           <div class="who big">${x.avatar ? `<img class="ava" src="${esc(x.avatar)}" alt="">` : ''}<a href="#author/${encodeURIComponent(x.author || '')}" data-author="${esc(x.author || '')}">${esc(x.author || '—')}</a> · ${esc(x.tags.join(', '))}</div>
@@ -488,17 +492,17 @@
       rr(ctx, 60, 60, 480, 510, 36, '#e8e5de'); rr(ctx, 90, 90, 420, 420, 20, '#213553');
       let drew = false;
       if (withImg) { try { if (shareImg.complete && shareImg.naturalWidth) { ctx.drawImage(shareImg, 100, 100, 400, 400); drew = true; } } catch (e) {} }
-      if (!drew) { ctx.fillStyle = '#ffc63a'; ctx.font = '22px "Press Start 2P", monospace'; ctx.textAlign = 'center'; ctx.fillText('RUSTOBER', 300, 290); ctx.fillText('SELECTION', 300, 330); ctx.textAlign = 'left'; }
+      if (!drew) { ctx.fillStyle = '#ffc63a'; ctx.font = '22px "Press Start 2P", monospace'; ctx.textAlign = 'center'; ctx.fillText('RUST', 300, 290); ctx.fillText('SELECTION', 300, 330); ctx.textAlign = 'left'; }
       ['#2f7bff', '#ffc63a', '#ff5a3c'].forEach((c, i) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(130 + i * 50, 540, 16, 0, 7); ctx.fill(); });
       ctx.fillStyle = '#ffc63a'; ctx.beginPath(); ctx.arc(470, 540, 26, 0, 7); ctx.fill();
-      ctx.fillStyle = '#ffc63a'; ctx.font = '26px "Press Start 2P", monospace'; ctx.fillText('RUSTOBER', 600, 110); ctx.fillStyle = '#fff'; ctx.fillText('SELECTION', 600, 150);
+      ctx.fillStyle = '#ffc63a'; ctx.font = '26px "Press Start 2P", monospace'; ctx.fillText('RUST', 600, 110); ctx.fillStyle = '#fff'; ctx.fillText('SELECTION', 600, 150);
       ctx.fillStyle = '#f2f0ea'; ctx.font = '800 34px Rubik, sans-serif';
       const words = x.title.split(' '); let line = '', y0 = 230; for (const w of words) { const tx = line ? line + ' ' + w : w; if (ctx.measureText(tx).width > 540) { ctx.fillText(line, 600, y0); y0 += 42; line = w; } else line = tx; } ctx.fillText(line, 600, y0);
       ctx.fillStyle = '#9a97a0'; ctx.font = '600 24px Rubik, sans-serif'; ctx.fillText(`by ${x.author || '—'}`, 600, y0 + 44);
       const st = x.status === 'ok' ? ['PLAYER', '#5fd36b'] : x.status === 'risk' ? ['LOW SIGNAL', '#ffc63a'] : ['GAME OVER', '#ff5a3c'];
       ctx.fillStyle = st[1]; ctx.font = '22px "Press Start 2P", monospace'; ctx.fillText(`${st[0]} · ${t('tier.' + tierOf(x))}`, 600, y0 + 110);
       ctx.fillStyle = '#f2f0ea'; ctx.font = '700 26px Rubik, sans-serif'; ctx.fillText(`#${S.items.indexOf(x) + 1} · ${x.hidden ?? '?'} hidden · ${x.total ?? '?'} collections`, 600, y0 + 160);
-      ctx.fillStyle = '#9a97a0'; ctx.font = '500 20px Rubik, sans-serif'; ctx.fillText((S.siteUrl || '').replace(/^https?:\/\//, '') || 'rustober selection', 600, 580);
+      ctx.fillStyle = '#9a97a0'; ctx.font = '500 20px Rubik, sans-serif'; ctx.fillText((S.siteUrl || '').replace(/^https?:\/\//, '') || 'rust selection', 600, 580);
     };
     const go = () => { draw(true); if (!shareOutput(cv, true)) { draw(false); shareOutput(cv, false); } };
     shareImg.onload = go; shareImg.onerror = () => { draw(false); shareOutput(cv, false); };
@@ -507,7 +511,7 @@
   function shareAuthor(a, skins) {
     const cv = $('shareCanvas'), ctx = cv.getContext('2d');
     shareBase(ctx);
-    ctx.fillStyle = '#ffc63a'; ctx.font = '26px "Press Start 2P", monospace'; ctx.fillText('RUSTOBER', 70, 90); ctx.fillStyle = '#fff'; ctx.fillText('SELECTION', 70, 130);
+    ctx.fillStyle = '#ffc63a'; ctx.font = '26px "Press Start 2P", monospace'; ctx.fillText('RUST', 70, 90); ctx.fillStyle = '#fff'; ctx.fillText('SELECTION', 70, 130);
     ctx.fillStyle = '#f2f0ea'; ctx.font = '800 44px Rubik, sans-serif'; ctx.fillText(a.name, 70, 210);
     ctx.fillStyle = '#9a97a0'; ctx.font = '600 24px Rubik, sans-serif'; ctx.fillText(`${a.ok} ${t('author.ok')} · ${a.count} ${t('author.skins')} · LEVEL ${stageNo(S.currentLevel)}`, 70, 250);
     const list = skins.slice(0, 8); const cols = 4, size = 220, gx = 70, gy = 300;

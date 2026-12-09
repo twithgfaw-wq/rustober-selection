@@ -138,3 +138,45 @@
 .a-frame::before { left: -38px; bottom: -38px; } .a-frame::after { right: -38px; bottom: -38px; }
 @media (max-width: 700px) { .a-frame { border-width: 6px; } .a-frame::before, .a-frame::after { display: none; } }
 :root[data-season="autumn"] .title .t1, :root[data-season="autumn"] .lead { text-shadow: 0 2px 0 rgba(60, 20, 8, 0.5), 0 0 18px rgba(60, 20, 8, 0.45); }
+
+/* ======================= Правки: грудень 2026 =======================
+   Зимова сцена без залишків Halloween, шапка без обрізання, панель фільтрів, телефон. */
+/* сцена: кажани лише восени; старий «нічний» місяць із v3 не потрібен — у сезонної сцени своє небо */
+:root[data-season="winter"] .bats, :root[data-season] .bg-moon { display: none; }
+/* під контентом місяць і сани притухають, щоб текст на склі читався */
+.x-moon { transition: opacity 0.6s ease; }
+:root[data-scrolled] .x-moon { opacity: 0.16; }
+:root[data-scrolled] .x-sleigh { visibility: hidden; }
+/* рядок «SNAPSHOT …» лежить поверх будиночків: підкладка */
+:root[data-season] .updated { display: inline-block; padding: 6px 10px; border-radius: 8px; background: var(--glass); }
+.stamp.warn.nodata { animation: none; color: #cfd8f0; border-color: #cfd8f0; text-shadow: none; }
+
+/* шапка: на вузьких екранах посилання не вилазять за край */
+@media (max-width: 1480px) { #collLink { font-size: 0; padding: 6px; gap: 0; } #collLink .ico { font-size: 12px; } }
+@media (max-width: 1280px) { .nav-links a:not(.pill) { display: none; } }
+@media (max-width: 1000px) { #tvBtn { display: none; } .top { gap: 10px; } .top .pageswitch a { padding: 10px 8px; } }
+
+/* панель фільтрів: один рядок на ПК, у кольорах сезону, не налазить на гірлянду */
+:root[data-season] .controls { background: var(--glass); border-color: var(--glass-line); }
+@media (min-width: 601px) { :root[data-season] .controls-wrap { top: 84px; } }
+@media (min-width: 1100px) {
+  .controls { flex-wrap: nowrap; }
+  .controls .pill { min-width: 0; }
+  .controls .pill.search { flex: 1 1 260px; }
+  .controls .pill select { max-width: 132px; }
+  .controls .pill.toggle { flex-shrink: 0; white-space: nowrap; }
+}
+
+/* телефон */
+@media (max-width: 760px) {
+  :root[data-season] .tabbar { background: var(--bottom-bg); border-top-color: var(--nav-line); }
+  .x-moon { width: 84px; right: 10px; top: 150px; }
+}
+@media (max-width: 600px) {
+  .stats { display: grid; grid-template-columns: 1fr 1fr; }
+  .stat { min-width: 0; gap: 7px; padding: 7px 9px 7px 7px; }
+  .stat .ico { flex-shrink: 0; width: 30px; height: 30px; }
+  .stat b { font-size: 14px; white-space: nowrap; }
+  .stat span { min-width: 0; font-size: 11.5px; line-height: 1.15; overflow-wrap: anywhere; }
+  .card .vs { display: none; }
+}
