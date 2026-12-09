@@ -153,18 +153,22 @@
 
 /* шапка: на вузьких екранах посилання не вилазять за край */
 @media (max-width: 1480px) { #collLink { font-size: 0; padding: 6px; gap: 0; } #collLink .ico { font-size: 12px; } }
-@media (max-width: 1280px) { .nav-links a:not(.pill) { display: none; } }
-@media (max-width: 1000px) { #tvBtn { display: none; } .top { gap: 10px; } .top .pageswitch a { padding: 10px 8px; } }
+@media (max-width: 1400px) { .nav-links a:not(.pill) { display: none; } }
+@media (max-width: 1000px) { #tvBtn { display: none; } .top .pageswitch a { padding: 10px 8px; } }
+@media (min-width: 761px) and (max-width: 1000px) { .top { gap: 10px; } }
 
 /* панель фільтрів: один рядок на ПК, у кольорах сезону, не налазить на гірлянду */
 :root[data-season] .controls { background: var(--glass); border-color: var(--glass-line); }
 @media (min-width: 601px) { :root[data-season] .controls-wrap { top: 84px; } }
 @media (min-width: 1100px) {
+  .controls .pill.search { flex: 1 1 100%; min-width: 0; }
+  .controls .pill.search input { text-overflow: ellipsis; }
+  .controls .pill:not(.search) { flex-shrink: 0; white-space: nowrap; }
+  .controls .pill select { max-width: 150px; }
+}
+@media (min-width: 1280px) {
   .controls { flex-wrap: nowrap; }
-  .controls .pill { min-width: 0; }
-  .controls .pill.search { flex: 1 1 260px; }
-  .controls .pill select { max-width: 132px; }
-  .controls .pill.toggle { flex-shrink: 0; white-space: nowrap; }
+  .controls .pill.search { flex: 1 1 160px; }
 }
 
 /* телефон */
@@ -173,10 +177,23 @@
   .x-moon { width: 84px; right: 10px; top: 150px; }
 }
 @media (max-width: 600px) {
-  .stats { display: grid; grid-template-columns: 1fr 1fr; }
-  .stat { min-width: 0; gap: 7px; padding: 7px 9px 7px 7px; }
+  /* по дві в ряд; довга (напр. капіталізація на Market) сама займає цілий ряд, а не ламається по літері */
+  .stat { flex: 1 1 40%; gap: 7px; padding: 7px 9px 7px 7px; }
   .stat .ico { flex-shrink: 0; width: 30px; height: 30px; }
   .stat b { font-size: 14px; white-space: nowrap; }
-  .stat span { min-width: 0; font-size: 11.5px; line-height: 1.15; overflow-wrap: anywhere; }
+  .stat span { font-size: 11.5px; line-height: 1.15; }
   .card .vs { display: none; }
 }
+
+/* секції .wrap.block (правила, журнал подій, «по роках») на екранах ширших за 1440 px з'їжджали до лівого краю: .block скидав центрування .wrap */
+.wrap.block { margin-left: auto; margin-right: auto; }
+/* кабель консолі не лягає поверх картки «Find my skin» */
+#find { position: relative; z-index: 1; }
+/* планшет: панель фільтрів у 2-3 ряди не липне і не закриває третину екрана */
+@media (max-width: 1000px) { .controls-wrap { position: static; } }
+/* телефон: дві нижні панелі - одна суцільна, без смужки сторінки між ними */
+@media (max-width: 760px) {
+  body.has-tabbar .tabbar { bottom: 0; padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px)); }
+}
+/* дуже вузькі телефони (320 px): шапка не вилазить за край */
+@media (max-width: 340px) { .top #status { display: none; } }

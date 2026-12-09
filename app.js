@@ -151,7 +151,7 @@
     $('arcadeStats').innerHTML = [['PLAYERS', S.stats.ok], ['LOW SIGNAL', risk.length], ['ONE STEP', chase.length], ['GAME OVER', dead.length], ['SNAPSHOTS', S.snapshots.length]].map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('');
     const nextL = nextLevel(); const have = S.items.filter((x) => (x.hidden ?? -1) >= nextL).length;
     $('arcadeNext').innerHTML = `<div>LEVEL ${stageNo(nextL)} · ${nextL}+ HIDDEN</div><div class="bar"><i style="width:${Math.min(100, Math.round(have / S.nextNeed * 100))}%"></i></div><div>${have} / ${S.nextNeed} SKINS</div>`;
-    const ev = S.events.slice(0, 12).map((e) => e.type === 'gain' ? `+${e.to - e.from} ${e.title.toUpperCase()} [${e.to}]` : e.type === 'loss' ? `-${e.from - e.to} ${e.title.toUpperCase()}` : e.type === 'stage' ? `LEVEL ${stageNo(e.level)} UNLOCKED (${e.passed} PASSED)` : `GAME OVER: ${e.title.toUpperCase()}`);
+    const ev = S.events.slice(0, 12).map((e) => e.type === 'gain' ? `+${e.to - e.from} ${e.title.toUpperCase()} [${e.to}]` : e.type === 'loss' ? `-${e.from - e.to} ${e.title.toUpperCase()}` : e.type === 'stage' ? `LEVEL ${stageNo(e.level)} UNLOCKED (${e.passed} PASSED)` : e.type === 'catchup' ? `BACK IN: ${e.title.toUpperCase()}` : `GAME OVER: ${e.title.toUpperCase()}`);
     $('ticker').textContent = (ev.length ? ev : [`HIGH SCORE: ${top.map((x, i) => `${i + 1}. ${x.title.toUpperCase()} [${x.hidden}]`).join('  ///  ')}`]).join('   ///   ');
     if (pending) {
       $('status').innerHTML = '<i class="led on"></i><span>SCANNING</span>';
@@ -174,7 +174,7 @@
   function paintCountdown() {
     const gen = Date.parse(S.generated);
     const period = ((S.scanDurationSec || 3600) + (S.loopIntervalMin || 5) * 60) * 1000;
-    let eta = gen + period; while (eta < Date.now()) eta += period;
+    const eta = gen + period;
     const left = Math.max(0, eta - Date.now());
     const h = Math.floor(left / 3600000), m = Math.floor((left % 3600000) / 60000), s = Math.floor((left % 60000) / 1000);
     $('countdownText').textContent = `~${h ? h + ':' : ''}${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
@@ -305,6 +305,7 @@
     $('tag').innerHTML = `<option value="">${t('controls.allItems')}</option>` + tags.map((k) => `<option value="${esc(k)}">${esc(k)}</option>`).join('');
     const authors = [...new Set(S.items.map((x) => x.author).filter(Boolean))].sort((a, b) => a.localeCompare(b));
     $('author').innerHTML = `<option value="">${t('controls.allAuthors')}</option>` + authors.map((a) => `<option value="${esc(a)}">${esc(a)}</option>`).join('');
+    if (ui.tag && !tags.includes(ui.tag)) ui.tag = ''; if (ui.author && !authors.includes(ui.author)) ui.author = '';
     $('search').value = ui.q; $('tag').value = ui.tag; $('author').value = ui.author; $('sort').value = ui.sort;
     $('showDead').checked = ui.showDead; $('onlyNew').checked = ui.onlyNew;
   }
