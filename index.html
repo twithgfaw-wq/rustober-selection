@@ -5,18 +5,18 @@
 <meta name="description" content="Відбір 284 скінів колекції Holiday 2026 Skin Contest. Дані Steam Workshop оновлюються автоматично.">
 <meta name="theme-color" content="#0b1330"><meta property="og:title" content="Rust Selection · Holiday 2026"><meta property="og:description" content="284 скіни · відстеження прихованих колекцій Steam Workshop"><meta property="og:image" content="https://twithgfaw-wq.github.io/rustober-selection/og.png">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png">
-<link rel="stylesheet" href="fonts.css?v=mxfz67zp">
-<link rel="stylesheet" href="style.css?v=mxfz67zp">
-<link rel="stylesheet" href="v2.css?v=mxfz67zp">
-<link rel="stylesheet" href="v3.css?v=mxfz67zp">
-<link rel="stylesheet" href="pages.css?v=mxfz67zp">
-<link rel="stylesheet" href="season.css?v=mxfz67zp">
+<link rel="stylesheet" href="fonts.css?v=mxg3ma0e">
+<link rel="stylesheet" href="style.css?v=mxg3ma0e">
+<link rel="stylesheet" href="v2.css?v=mxg3ma0e">
+<link rel="stylesheet" href="v3.css?v=mxg3ma0e">
+<link rel="stylesheet" href="pages.css?v=mxg3ma0e">
+<link rel="stylesheet" href="season.css?v=mxg3ma0e">
 <style>.pending-selection #stats,.pending-selection #updated,.pending-selection #countdown,.pending-selection #highscore,.pending-selection #levels,.pending-selection #charts,.pending-selection #predict,.pending-selection #authors,.pending-selection #log,.pending-selection .rank,.pending-selection .tier,.pending-selection .holo:before,.pending-selection .stamp{display:none!important}.pending-selection .card{box-shadow:none!important}#scanPending{position:relative;z-index:3;border-left:3px solid #ffd574;padding:14px 18px;background:#101a35;color:#fff;border-radius:6px;font-size:16px}.pending-selection .btn-predict{display:none}.pending-selection #tvBtn{display:none}.pending-selection #heroPumpkin,.pending-selection #bootPumpkin{visibility:hidden}</style>
 </head>
 <body class="has-tabbar pending-selection">
 <div class="bg" aria-hidden="true">
   <div class="bg-grid" data-depth="0.15"></div>
-  <div class="bg-mark" data-depth="0.35">RSTBR</div>
+  <div class="bg-mark" data-depth="0.35">Rustmas</div>
   <div class="bg-moon" id="moon" hidden></div>
   <div class="bats" id="bats"></div>
   <div class="fog"></div>
@@ -41,7 +41,7 @@
 </div>
 
 <nav class="top">
-  <a class="logo" href="#top">RSTBR<span>26</span></a>
+  <a class="logo" href="#top">Rustmas<span>26</span></a>
   <div class="pageswitch"><a href="index.html" class="on">SELECTION</a><a href="authors.html">AUTHORS</a><a href="workshop.html">WORKSHOP</a><a href="market.html">MARKET</a><a href="games.html">GAMES</a></div>
   <div class="pill small" id="status"><i class="led on"></i><span>LIVE</span></div>
   <div class="pill small countdown" id="countdown" data-i18n-title="nav.countdown" title="до наступного оновлення даних"><span class="ico">⟳</span><span id="countdownText">—</span></div>
@@ -173,25 +173,25 @@
   <div class="authors" id="authorsList"></div>
 </section>
 
-<section class="wrap controls-wrap">
-  <div class="controls">
-    <label class="pill search"><span class="ico">⌕</span><input id="search" type="search" data-i18n-ph="controls.search" placeholder="пошук: назва, автор, предмет…  ( / )" autocomplete="off"></label>
-    <label class="pill"><span class="ico">▣</span><select id="tag"><option value="" data-i18n="controls.allItems">Усі предмети</option></select></label>
-    <label class="pill"><span class="ico">☺</span><select id="author"><option value="" data-i18n="controls.allAuthors">Усі автори</option></select></label>
-    <label class="pill"><span class="ico">⇅</span><select id="sort">
-      <option value="rank" data-i18n="sort.rank">Рейтинг</option>
-      <option value="delta" data-i18n="sort.delta">Нові приховані (+)</option>
-      <option value="total" data-i18n="sort.total">Усього колекцій</option>
-      <option value="score" data-i18n="sort.score">За оцінкою (micro522)</option>
-      <option value="title" data-i18n="sort.title">Назва</option>
-      <option value="author" data-i18n="sort.author">Автор</option>
-    </select></label>
-    <label class="pill toggle"><input type="checkbox" id="showDead"><i class="sw"></i><span data-i18n="controls.dead">Вибули</span></label>
-    <label class="pill toggle"><input type="checkbox" id="onlyNew"><i class="sw"></i><span data-i18n="controls.changed">Що змінилось</span></label>
-  </div>
-</section>
-
 <main class="wrap">
+  <section class="controls-wrap">
+    <div class="controls">
+      <label class="pill search"><span class="ico">⌕</span><input id="search" type="search" data-i18n-ph="controls.search" placeholder="пошук: назва, автор, предмет…  ( / )" autocomplete="off"></label>
+      <label class="pill"><span class="ico">▣</span><select id="tag"><option value="" data-i18n="controls.allItems">Усі предмети</option></select></label>
+      <label class="pill"><span class="ico">☺</span><select id="author"><option value="" data-i18n="controls.allAuthors">Усі автори</option></select></label>
+      <label class="pill"><span class="ico">⇅</span><select id="sort">
+        <option value="rank" data-i18n="sort.rank">Рейтинг</option>
+        <option value="delta" data-i18n="sort.delta">Нові приховані (+)</option>
+        <option value="total" data-i18n="sort.total">Усього колекцій</option>
+        <option value="score" data-i18n="sort.score">За оцінкою (micro522)</option>
+        <option value="title" data-i18n="sort.title">Назва</option>
+        <option value="author" data-i18n="sort.author">Автор</option>
+      </select></label>
+      <label class="pill toggle"><input type="checkbox" id="showDead"><i class="sw"></i><span data-i18n="controls.dead">Вибули</span></label>
+      <label class="pill toggle"><input type="checkbox" id="onlyNew"><i class="sw"></i><span data-i18n="controls.changed">Що змінилось</span></label>
+    </div>
+  </section>
+
   <section class="block" id="survivors">
     <div class="sec-head"><h2 class="ok">PLAYERS <small data-i18n="players.sub">// проходять далі</small></h2><span class="hint" id="aliveCount"></span></div>
     <div class="grid" id="aliveGrid"></div>
@@ -212,11 +212,12 @@
     <div class="more-sentinel" id="deadMore" hidden></div>
   </section>
 
-  <section class="block reveal" id="howto">
-    <div class="sec-head"><h2>MANUAL</h2><span class="hint" data-i18n="howto.hint">як працює відбір</span></div>
-    <div class="howto" id="howtoBody"></div>
-  </section>
 </main>
+
+<section class="wrap block reveal" id="howto">
+  <div class="sec-head"><h2>MANUAL</h2><span class="hint" data-i18n="howto.hint">як працює відбір</span></div>
+  <div class="howto" id="howtoBody"></div>
+</section>
 
 <section class="wrap block reveal" id="log">
   <div class="sec-head"><h2>ACTIVITY LOG</h2><span class="hint" id="logHint"></span></div>
@@ -254,7 +255,7 @@
 
 <!-- TV-режим -->
 <div class="tv" id="tv" hidden>
-  <div class="tv-head"><span class="logo">RSTBR<span>26</span></span><span id="tvTitle">TOP PLAYERS</span><span class="hint">Esc</span></div>
+  <div class="tv-head"><span class="logo">Rustmas<span>26</span></span><span id="tvTitle">TOP PLAYERS</span><span class="hint">Esc</span></div>
   <div class="tv-body" id="tvBody"></div>
 </div>
 
@@ -273,10 +274,9 @@
 
 
 
-<script src="state.js?v=mxfz67zp"></script>
-<script src="i18n.js?v=mxfz67zp"></script>
-<script src="lqip.js?v=mxfz67zp"></script>
-<script src="app.js?v=mxfz67zp"></script>
-<script src="v3.js?v=mxfz67zp"></script>
-<script src="season.js?v=mxfz67zp"></script>
+<script src="state.js?v=mxg3ma0e"></script>
+<script src="i18n.js?v=mxg3ma0e"></script>
+<script src="app.js?v=mxg3ma0e"></script>
+<script src="v3.js?v=mxg3ma0e"></script>
+<script src="season.js?v=mxg3ma0e"></script>
 </body></html>

@@ -16,8 +16,9 @@
 
   // ---- атмосфера: кажани, нічний режим, місяць ----
   const hour = new Date().getHours(); const night = hour >= 21 || hour < 6;
-  if (night) { root.dataset.night = '1'; $('moon').hidden = false; }
-  if (!reduced) {
+  const seasonal = !!root.dataset.season; // сезонна сцена (season.js) має власне небо: старий місяць не потрібен, кажани лише восени
+  if (night) { root.dataset.night = '1'; if (!seasonal) $('moon').hidden = false; }
+  if (!reduced && root.dataset.season !== 'winter') {
     const bats = $('bats'); const n = night ? 7 : 4;
     bats.innerHTML = Array.from({ length: n }, (_, i) => `<div class="bat" style="--d:${18 + i * 5}s;--dl:${-i * 7}s;--y:${8 + (i * 13) % 50}%"><i></i></div>`).join('');
   }
@@ -41,7 +42,7 @@
       case 'authors': return ['TOP AUTHORS', S.authors.slice(0, 4).map((a, i) => `${i + 1}. ${a.name.toUpperCase().slice(0, 12)} ${a.ok}`).join('\n')];
       case 'log': { const e = S.events[0]; return ['LAST EVENT', e ? (e.type === 'gain' ? `+1 ${e.title.toUpperCase().slice(0, 24)}` : e.type === 'out' ? `OUT ${e.title.toUpperCase().slice(0, 22)}` : e.type === 'stage' ? `LEVEL ${R.stageNo(e.level)} UNLOCKED` : `-1 ${e.title.toUpperCase().slice(0, 24)}`) : 'QUIET']; }
       case 'terminated': return ['GAME OVER', `${S.stats.eliminated} SKINS OUT\nLEVEL ${R.stageNo(S.currentLevel)}`];
-      default: return ['RUSTOBER', `LEVEL ${R.stageNo(S.currentLevel)}\n${S.stats.ok} PLAYERS LEFT`];
+      default: return ['RUST SELECTION', `LEVEL ${R.stageNo(S.currentLevel)}\n${S.stats.ok} PLAYERS LEFT`];
     }
   }
   let current = null;
