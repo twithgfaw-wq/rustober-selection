@@ -138,3 +138,10 @@
 .a-frame::before { left: -38px; bottom: -38px; } .a-frame::after { right: -38px; bottom: -38px; }
 @media (max-width: 700px) { .a-frame { border-width: 6px; } .a-frame::before, .a-frame::after { display: none; } }
 :root[data-season="autumn"] .title .t1, :root[data-season="autumn"] .lead { text-shadow: 0 2px 0 rgba(60, 20, 8, 0.5), 0 0 18px rgba(60, 20, 8, 0.45); }
+
+/* ---------- мобільна розкладка: дві нижні панелі не накладаються ---------- */
+@media (max-width: 760px) {
+  body.has-tabbar { padding-bottom: 124px !important; }
+  body.has-tabbar .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  body.has-tabbar .stat { min-width: 0; width: 100%; white-space: nowrap; }
+}
