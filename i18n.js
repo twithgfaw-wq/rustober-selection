@@ -370,6 +370,7 @@ Object.assign(window.I18N.ua, {
   'a.collabN': 'у співпраці', 'a.soloN': 'соло', 'a.rateN': 'прийнято', 'a.partners': 'Працював(ла) разом з', 'a.withN': '+{n} співавт.',
   'a.wsLink': 'Роботи в майстерні', 'a.stat.collab': 'спільних робіт', 'a.stat.income': 'чистий дохід авторів',
   'a.coverage': 'співавтори перевірено для {p}% робіт',
+  'a.dropsSep': 'окремо від скінів', 'a.note.drops': 'Автори предметів для Twitch Drops. Їх не продають у магазині, тому вони йдуть окремо і не рахуються в прийнятих скінах.',
 });
 Object.assign(window.I18N.en, {
   'a.tab.income': 'Income', 'a.tab.collab': 'Collabs', 'a.tab.rate': 'Accept rate',
@@ -380,6 +381,7 @@ Object.assign(window.I18N.en, {
   'a.collabN': 'collabs', 'a.soloN': 'solo', 'a.rateN': 'accepted', 'a.partners': 'Worked together with', 'a.withN': '+{n} co-authors',
   'a.wsLink': 'Workshop items', 'a.stat.collab': 'collaborations', 'a.stat.income': 'authors net income',
   'a.coverage': 'co-authors checked for {p}% of items',
+  'a.dropsSep': 'separate from skins', 'a.note.drops': 'Authors of Twitch Drops items. These are not sold in the store, so they are listed separately and not counted as accepted skins.',
 });
 
 Object.assign(window.I18N.ua, { 'm.src.all': 'Усі скіни', 'm.src.ws': 'Скіни майстерні', 'm.src.fp': 'Скіни Facepunch' });
@@ -395,7 +397,7 @@ Object.assign(window.I18N.ua, {
   'w.today': 'сьогодні', 'w.daysAgo': '{n} дн. тому', 'w.monthsAgo': '{n} міс. тому', 'w.yearsAgo': '{n} р. тому',
   'w.inGame': 'В ГРІ', 'w.subs': 'підписки', 'w.favs': 'в обраному', 'w.votes': 'оцінки «подобається»', 'w.profile': 'Профіль автора',
   'w.rate': 'автор: {p}% робіт у грі', 'w.rateTip': 'Яка частина робіт цього автора вже потрапила в гру — грубий шанс на акцепт',
-  'w.authorLine': '{n} робіт за рік · {a} у грі', 'w.allAuthors': 'Усі автори',
+  'w.authorLine': '{n} робіт за рік · {a} у грі', 'w.allAuthors': 'Усі автори', 'w.st.dropTip': 'Предмети Twitch Drops окремо від скінів, за весь час',
   'w.stItems': 'робіт за рік', 'w.stAuthors': 'авторів', 'w.stAcc': 'вже в грі', 'w.stWeek': 'за тиждень', 'w.window': 'роботи за останні 12 місяців + усі прийняті',
 });
 Object.assign(window.I18N.en, {
@@ -407,7 +409,7 @@ Object.assign(window.I18N.en, {
   'w.today': 'today', 'w.daysAgo': '{n}d ago', 'w.monthsAgo': '{n}mo ago', 'w.yearsAgo': '{n}y ago',
   'w.inGame': 'IN GAME', 'w.subs': 'subscriptions', 'w.favs': 'favorites', 'w.votes': 'upvotes', 'w.profile': 'Author profile',
   'w.rate': 'author: {p}% accepted', 'w.rateTip': "Share of this author's items already in the game — a rough acceptance chance",
-  'w.authorLine': '{n} items this year · {a} in game', 'w.allAuthors': 'All authors',
+  'w.authorLine': '{n} items this year · {a} in game', 'w.allAuthors': 'All authors', 'w.st.dropTip': 'Twitch Drops items, separate from skins, all time',
   'w.stItems': 'items this year', 'w.stAuthors': 'authors', 'w.stAcc': 'in game', 'w.stWeek': 'this week', 'w.window': 'items from the last 12 months + all accepted',
 });
 

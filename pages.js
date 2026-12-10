@@ -50,29 +50,29 @@
     let IT = null, BY = null, itemsLoading = null;
     const loadItems = () => itemsLoading || (itemsLoading = fetch('authors-items.json?v=' + ((document.querySelector('script[src^="authors.js"]')?.getAttribute('src') || '').split('?v=')[1] || Date.now())).then((r) => r.json()).then((D) => {
       const ix = Object.fromEntries(D.cols.map((k, i) => [k, i])); IT = {};
-      for (const r of D.items) IT[r[ix.id]] = { id: r[ix.id], guid: r[ix.guid], name: r[ix.name], type: r[ix.type], icon: /^https?:/.test(r[ix.icon] || '') ? r[ix.icon] : D.iconBase + r[ix.icon], low: r[ix.low], store: r[ix.store], supply: r[ix.supply], accepted: r[ix.accepted], wsId: r[ix.wsId], cr: r[ix.cr] };
+      for (const r of D.items) IT[r[ix.id]] = { id: r[ix.id], guid: r[ix.guid], name: r[ix.name], type: r[ix.type], icon: /^https?:/.test(r[ix.icon] || '') ? r[ix.icon] : D.iconBase + r[ix.icon], low: r[ix.low], store: r[ix.store], supply: r[ix.supply], accepted: r[ix.accepted], wsId: r[ix.wsId], cr: r[ix.cr], drop: !!r[ix.drop] };
       BY = D.byAuthor; return IT;
     }));
     const yrs = Object.keys(A.totals.yearly).sort();
     paintStats([['', '#', A.totals.items.toLocaleString(), t('a.stat.items')], ['c', '☺', A.totals.authors.toLocaleString(), t('a.stat.authors')], ['y', '⇄', A.totals.collabItems.toLocaleString(), t('a.stat.collab')], ['g', '★', A.totals.facepunch.toLocaleString(), t('a.stat.fp')]]);
-    $('updated').textContent = `SCMM ${fmtDate(A.scmmAt)} · ${A.totals.rotations} STORE ROTATIONS · ${yrs[0]}–${yrs.at(-1)} · ${t('a.coverage', { p: A.totals.collabCoverage })}`;
+    $('updated').textContent = `SCMM ${fmtDate(A.scmmAt)} · ${A.totals.rotations} STORE ROTATIONS · ${yrs[0]}–${yrs.at(-1)} · ${t('a.coverage', { p: A.totals.collabCoverage })}${A.totals.drops ? ` · TWITCH DROPS: ${A.totals.drops} (${t('a.dropsSep')})` : ''}`;
     $('footSnap').textContent = `generated ${A.generated}`;
     const top = A.lists.top.map((id) => P[id]);
     $('arcadeList').innerHTML = top.slice(0, 8).map((a, i) => `<li><span>${String(i + 1).padStart(2, '0')}</span><span class="nm">${esc(a.name.toUpperCase().slice(0, 16))}</span><span class="sc">${a.accepted}</span></li>`).join('');
     $('ticker').textContent = A.lists.streaks.slice(0, 8).map((id) => `${P[id].name.toUpperCase()} STREAK ${P[id].streak}`).join('   ///   ') || 'NO STREAKS';
-    const notes = { top: t('a.note.top'), rising: t('a.note.rising'), streaks: t('a.note.streaks'), bestStreaks: t('a.note.best'), active90: t('a.note.active'), collab: t('a.note.collab'), rate: t('a.note.rate'), submitters: t('a.note.sub') };
+    const notes = { top: t('a.note.top'), rising: t('a.note.rising'), streaks: t('a.note.streaks'), bestStreaks: t('a.note.best'), active90: t('a.note.active'), collab: t('a.note.collab'), rate: t('a.note.rate'), drops: t('a.note.drops'), submitters: t('a.note.sub') };
     let tab = 'top', shown = 30, q = '';
     const list = () => {
       if (tab === 'submitters' && !q) return A.submitters;
-      if (q) return A.lists.top.map((id) => P[id]).filter((a) => a.name.toLowerCase().includes(q));
+      if (q) return A.people.filter((a) => a.name.toLowerCase().includes(q));
       return (A.lists[tab] || A.lists.top).map((id) => P[id]);
     };
     const row = (a, i) => {
       if (tab === 'submitters' && !q) return `<div class="rank-row" data-author="${esc(a.id || '')}" data-name="${esc(a.name)}"><span class="pos">${i + 1}</span>${a.avatar ? `<img class="ava" src="${esc(a.avatar)}" alt="">` : '<i class="ava"></i>'}<div class="nm"><b>${esc(a.name)}</b><span>${a.weeks}/${A.votesWeeks.length} ${t('a.weeks')} · ${a.submissions} ${t('a.subs')} · ${t('a.avgScore')} ${a.avgScore ?? '—'} · ${t('a.best')} ${a.bestScore ?? '—'}</span></div><div class="num"><b>${a.accepted}</b><span>${t('a.accepted')}</span></div></div>`;
       const streak = a.streak >= 2 ? `<span class="streak-bar" title="streak ${a.streak}">${'<i></i>'.repeat(Math.min(a.streak, 12))}</span>` : '';
-      const main = tab === 'rising' ? [a.last365, t('a.last365')] : tab === 'streaks' ? [a.streak, t('a.streakNow')] : tab === 'bestStreaks' ? [a.bestStreak, t('a.streakBest')] : tab === 'active90' ? [a.last90, t('a.last90')] : tab === 'collab' ? [a.collab, t('a.collabN')] : tab === 'rate' ? [`${a.rate}%`, t('a.rateN')] : [a.accepted, t('a.accepted')];
+      const main = tab === 'rising' ? [a.last365, t('a.last365')] : tab === 'streaks' ? [a.streak, t('a.streakNow')] : tab === 'bestStreaks' ? [a.bestStreak, t('a.streakBest')] : tab === 'active90' ? [a.last90, t('a.last90')] : tab === 'collab' ? [a.collab, t('a.collabN')] : tab === 'rate' ? [`${a.rate}%`, t('a.rateN')] : tab === 'drops' ? [a.drops, 'Twitch Drops'] : [a.accepted, t('a.accepted')];
       const thumbs = `<div class="thumbs">${(a.th || []).map(([, icon, nm]) => `<img src="${esc(/^https?:/.test(icon || '') ? icon : A.iconBase + icon)}" alt="" title="${esc(nm)}" loading="lazy">`).join('')}</div>`;
-      const bits = [`${a.accepted} ${t('a.accepted')}`, a.collab ? `${a.collab} ${t('a.collabN')}` : '', `${t('a.since')} ${fmtDate(a.first)}`, `${t('a.last90')}: ${a.last90}`, a.subs ? `${t('a.rateN')} ${a.rate}% (${a.accepted}/${a.subs})` : ''].filter(Boolean).join(' · ');
+      const bits = [`${a.accepted} ${t('a.accepted')}`, a.drops ? `${a.drops} Twitch Drops` : '', a.collab ? `${a.collab} ${t('a.collabN')}` : '', a.first ? `${t('a.since')} ${fmtDate(a.first)}` : '', `${t('a.last90')}: ${a.last90}`, a.subs ? `${t('a.rateN')} ${a.rate}% (${a.accepted}/${a.subs})` : ''].filter(Boolean).join(' · ');
       return `<div class="rank-row" data-author="${esc(a.id)}"><span class="pos">${i + 1}</span>${a.avatar ? `<img class="ava" src="${esc(a.avatar)}" alt="" loading="lazy">` : '<i class="ava"></i>'}<div class="nm"><b>${esc(a.name)}${streak}</b><span>${bits}</span></div><div class="num"><b>${main[0]}</b><span>${main[1]}</span></div>${thumbs}</div>`;
     };
     function render() {
@@ -87,17 +87,20 @@
       if (!a) { toast(name ? `${name}: ${t('a.noAccepts')}` : '—'); return; }
       try { await loadItems(); } catch (e) { /* без повного списку покажемо мініатюри */ }
       const its = BY && IT ? (BY[a.id] || []).map((iid) => IT[iid]).filter(Boolean) : [];
+      const skins = its.filter((it) => !it.drop), drops = its.filter((it) => it.drop); // Twitch Drops окремим блоком
+      const grid = (arr) => arr.slice(0, 60).map((it) => mcard({ ...it, creator: it.cr.length > 1 ? `${t('a.withN', { n: it.cr.length - 1 })}` : '' })).join('');
       const yearsAll = yrs.map((y) => a.years?.[y] || 0); const maxY = Math.max(1, ...yearsAll);
       const sub = A.submitters.find((s) => s.name === a.name);
       const partners = (a.partners || []).filter(([pid]) => P[pid]).map(([pid, n]) => `<button class="chip" data-author-open="${esc(pid)}">${P[pid].avatar ? `<img src="${esc(P[pid].avatar)}" alt="">` : ''}${esc(P[pid].name)} <b>${n}</b></button>`).join('');
-      openModal(`<div class="a-head">${a.avatar ? `<img class="ava big" src="${esc(a.avatar)}" alt="">` : ''}<div><h3>${esc(a.name)}</h3><div class="hint">${a.accepted} ${t('a.accepted')} · ${t('a.since')} ${fmtDate(a.first)} · ${t('a.lastAccept')} ${fmtDate(a.last)}${a.topType ? ` · ${esc(a.topType)}` : ''}</div></div>
+      openModal(`<div class="a-head">${a.avatar ? `<img class="ava big" src="${esc(a.avatar)}" alt="">` : ''}<div><h3>${esc(a.name)}</h3><div class="hint">${a.accepted} ${t('a.accepted')}${a.drops ? ` · ${a.drops} Twitch Drops` : ''}${a.first ? ` · ${t('a.since')} ${fmtDate(a.first)} · ${t('a.lastAccept')} ${fmtDate(a.last)}` : ''}${a.topType ? ` · ${esc(a.topType)}` : ''}</div></div>
         <div class="m-actions"><a class="btn3d yellow small" href="workshop.html#author/${esc(a.id)}">${t('a.wsLink')}</a><a class="btn3d grey small" href="https://steamcommunity.com/profiles/${esc(a.id)}/myworkshopfiles/?appid=252490" target="_blank" rel="noopener">Steam ↗</a><a class="btn3d grey small" href="https://rust.scmm.app/items?creatorId=${esc(a.id)}" target="_blank" rel="noopener">SCMM ↗</a></div></div>
         <div class="counters" style="margin:12px 0"><div class="counter"><b>${a.subs ? a.rate + '%' : '—'}</b><span>${t('a.rateN')}${a.subs ? ` ${a.accepted}/${a.subs}` : ''}</span></div><div class="counter pub"><b>${a.solo}</b><span>${t('a.soloN')}</span></div><div class="counter hid"><b>${a.collab}</b><span>${t('a.collabN')}</span></div></div>
         <div class="counters" style="margin:0 0 12px"><div class="counter"><b>${a.last90 ?? 0}</b><span>${t('a.last90')}</span></div><div class="counter"><b>${a.last365 ?? 0}</b><span>${t('a.last365')}</span></div><div class="counter pub"><b>${a.streak ?? 0}</b><span>${t('a.streakNow')}</span></div><div class="counter hid"><b>${a.bestStreak ?? 0}</b><span>${t('a.streakBest')}</span></div></div>
         ${partners ? `<div class="hint">${t('a.partners')}</div><div class="chips">${partners}</div>` : ''}
         ${sub ? `<div class="hint" style="margin-bottom:10px">micro522: ${sub.weeks}/${A.votesWeeks.length} ${t('a.weeks')}, ${sub.submissions} ${t('a.subs')}, ${t('a.avgScore')} ${sub.avgScore}</div>` : ''}
         <div class="hint">${t('a.perYear')}</div><div class="yearbar" style="margin:4px 0 14px">${yearsAll.map((v, i) => `<i class="hit ${i === yearsAll.length - 1 ? 'last' : ''}" data-tip="${yrs[i]}: ${v}" style="height:${Math.max(6, v / maxY * 100)}%"></i>`).join('')}</div>
-        <div class="hint">${t('a.latest')}</div><div class="mgrid" style="margin-top:8px">${its.slice(0, 60).map((it) => mcard({ ...it, creator: it.cr.length > 1 ? `${t('a.withN', { n: it.cr.length - 1 })}` : '' })).join('') || '—'}</div>`);
+        <div class="hint">${t('a.latest')}</div><div class="mgrid" style="margin-top:8px">${grid(skins) || '—'}</div>
+        ${drops.length ? `<div class="hint" style="margin-top:16px">Twitch Drops: ${a.drops ?? drops.length} · ${t('a.dropsSep')}</div><div class="mgrid" style="margin-top:8px">${grid(drops)}</div>` : ''}`);
     }
     document.addEventListener('click', (e) => {
       const ch = e.target.closest('[data-author-open]'); if (ch) { openAuthor(ch.dataset.authorOpen); return; }
